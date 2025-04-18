@@ -1,0 +1,3 @@
+<template>
+  DASHBOARD VIEW
+</template>
