@@ -69,6 +69,10 @@ export const useAuthState = defineStore(storeID, {
     },
     async login(params) {
       try {
+        this.$patch({
+          token: null,
+        }) 
+
         const { data } = await apolloClient.mutate({
           mutation: Login,
           variables: {

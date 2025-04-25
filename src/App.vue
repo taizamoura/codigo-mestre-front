@@ -1,9 +1,9 @@
+<script setup>
+import ToolBar from './components/layout/ToolBar.vue'
+
+</script>
 <template>
   <div>
-    <router-view />
+    <ToolBar />
   </div>
 </template>
-
-<script setup>
-//
-</script>

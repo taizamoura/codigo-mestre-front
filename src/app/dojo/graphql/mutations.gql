@@ -1,0 +1,3 @@
+mutation AnalyzeProblem($input: ProblemAnalysisInput!) {
+  analyzeProblem(input: $input)
+}

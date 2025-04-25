@@ -1,0 +1,68 @@
+<script setup>
+import { ref } from "vue";
+import MenuItem from "./MenuItem.vue";
+
+const drawer = ref(false);
+function toggleDrawer() {
+  drawer.value = !drawer.value;
+}
+</script>
+
+<template>
+  <q-layout virew="lHh Lpr lFf">
+    <q-header elevated>
+      <q-toolbar class="bg-primary text-white">
+        <q-btn flat round dense icon="menu" @click="toggleDrawer" />
+        <q-toolbar-title>
+          <div class="row justify-start q-mb-none">
+            <img class="col-2" src="/img/codigo-mestre.png" />
+          </div>
+        </q-toolbar-title>
+        <q-btn flat round dense icon="logout" />
+      </q-toolbar>
+    </q-header>
+
+    <q-drawer v-model="drawer" show-if-above bordered class="bg-secondary text-white shadow-2" elevated>
+        <div class="flex justify-center items-center q-pa-md">
+
+          <q-avatar color="primary" text-color="white" icon="mdi-account"/>
+          <span>Taiza Moura</span>
+        </div>
+
+        <q-separator />
+
+        <div class="q-mb-xl q-pb-sm">
+          <MenuItem
+            is-dense
+            icon="mdi-home"
+            :label="$t('login.initial')"
+            class="cursor-pointer q-py-md"
+          />
+          <q-separator />
+
+          <MenuItem
+            is-dense
+            icon="mdi-sword-cross"
+            :label="$t('dojo.title')"
+            class="cursor-pointer q-py-md"
+          />
+
+          <q-separator />
+
+          <MenuItem
+            is-dense
+            icon="mdi-cog"
+            :label="$t('configuration.title')"
+            class="cursor-pointer q-py-md"
+          />
+          
+        </div>
+    </q-drawer>
+
+    <q-page-container>
+      <slot>
+        <router-view />
+      </slot>
+    </q-page-container>
+  </q-layout>
+</template>

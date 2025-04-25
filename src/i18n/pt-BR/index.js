@@ -6,5 +6,24 @@ export default {
     password: 'Senha',
     login: 'Entrar',
     passwordRequired: 'Senha é obrigatória',
+    initial: 'Início',
+  },
+  configuration: {
+    title: 'Configurações',
+  },
+  dojo:{
+    title: 'Dojo',
+    language: 'Linguagem',
+    challenges: 'Desafios',
+    levels: {
+      beginner: 'Iniciante',
+      intermediate: 'Intermediário',
+      advanced: 'Avançado',
+    },
+    inputExample: 'Exemplo de entrada',
+    outputExample: 'Exemplo de saída',
+    send: 'Enviar',
+    successSubmission: 'Submissão enviada com sucesso',
+    errorSubmission: 'Erro ao enviar a submissão',
   }
 }

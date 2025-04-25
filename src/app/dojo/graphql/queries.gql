@@ -1,0 +1,17 @@
+query Languages {
+  languages {
+    id
+    name
+  }
+}
+
+query Problems {
+  problems {
+    id
+    title
+    description
+    category
+    inputExample
+    outputExample
+  }
+}
