@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from "vue";
 import MenuItem from "./MenuItem.vue";
+import { useAuthState } from "src/states/auth";
+
+const store = useAuthState()
 
 const drawer = ref(false);
 function toggleDrawer() {
@@ -20,7 +23,7 @@ const name = ref("Taiza Moura");
             <img class="col-2" src="/img/codigo-mestre.png" />
           </div>
         </q-toolbar-title>
-        <q-btn flat round dense icon="logout" />
+        <q-btn flat round dense icon="logout" @click="store.logout"/>
       </q-toolbar>
     </q-header>
 
