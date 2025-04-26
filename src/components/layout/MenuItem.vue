@@ -34,8 +34,9 @@ const props = defineProps({
     },
 })
 </script>
+
 <template>
-  <q-item :dense="props.isDense" v-ripple v-bind="{ to: props.to, exact }" clickable>
+  <q-item :dense="props.isDense" active-class="active-class" to v-ripple v-bind="{ to: props.to, exact }" clickable>
     <q-item-section avatar>
       <q-icon :color="props.iconColor" :name="props.icon" />
     </q-item-section>
@@ -47,3 +48,11 @@ const props = defineProps({
     </q-item-section>
   </q-item>
 </template>
+
+<style scoped>
+.active-class {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-left: 4px solid #FFF;
+  font-weight: bold;
+}
+</style>
