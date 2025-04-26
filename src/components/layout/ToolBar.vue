@@ -1,11 +1,16 @@
 <script setup>
 import { ref } from "vue";
 import MenuItem from "./MenuItem.vue";
+import { useAuthState } from "src/states/auth";
+
+const store = useAuthState()
 
 const drawer = ref(false);
 function toggleDrawer() {
   drawer.value = !drawer.value;
 }
+
+const name = ref("Taiza Moura");
 </script>
 
 <template>
@@ -18,16 +23,17 @@ function toggleDrawer() {
             <img class="col-2" src="/img/codigo-mestre.png" />
           </div>
         </q-toolbar-title>
-        <q-btn flat round dense icon="logout" />
+        <q-btn flat round dense icon="logout" @click="store.logout"/>
       </q-toolbar>
     </q-header>
 
     <q-drawer v-model="drawer" show-if-above bordered class="bg-secondary text-white shadow-2" elevated>
-        <div class="flex justify-center items-center q-pa-md">
-
-          <q-avatar color="primary" text-color="white" icon="mdi-account"/>
-          <span>Taiza Moura</span>
-        </div>
+      <div class="flex items-center q-pa-md">
+        <q-avatar color="primary" text-color="white" size="2.6rem">
+          <span class="text-bold">{{ name[0] }}</span>
+        </q-avatar>
+        <span class="text-subtitle1 text-bold q-ml-md">{{ name }}</span>
+      </div>
 
         <q-separator />
 
@@ -37,6 +43,7 @@ function toggleDrawer() {
             icon="mdi-home"
             :label="$t('login.initial')"
             class="cursor-pointer q-py-md"
+            to="dashboard"
           />
           <q-separator />
 
@@ -45,6 +52,7 @@ function toggleDrawer() {
             icon="mdi-sword-cross"
             :label="$t('dojo.title')"
             class="cursor-pointer q-py-md"
+            to="problems-list"
           />
 
           <q-separator />
@@ -55,14 +63,20 @@ function toggleDrawer() {
             :label="$t('configuration.title')"
             class="cursor-pointer q-py-md"
           />
-          
         </div>
     </q-drawer>
 
-    <q-page-container>
+    <q-page-container class="background">
       <slot>
         <router-view />
       </slot>
     </q-page-container>
   </q-layout>
 </template>
+
+<style scoped>
+.background {
+  background-color: #FFF8F5;
+  min-height: 100vh;
+}
+</style>
