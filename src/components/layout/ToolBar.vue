@@ -24,7 +24,6 @@ function toggleDrawer() {
 
     <q-drawer v-model="drawer" show-if-above bordered class="bg-secondary text-white shadow-2" elevated>
         <div class="flex justify-center items-center q-pa-md">
-
           <q-avatar color="primary" text-color="white" icon="mdi-account"/>
           <span>Taiza Moura</span>
         </div>
@@ -59,10 +58,17 @@ function toggleDrawer() {
         </div>
     </q-drawer>
 
-    <q-page-container>
+    <q-page-container class="background">
       <slot>
         <router-view />
       </slot>
     </q-page-container>
   </q-layout>
 </template>
+
+<style scoped>
+.background {
+  background-color: #FFF8F5;
+  min-height: 100vh;
+}
+</style>

@@ -9,7 +9,6 @@ import routes from './routes'
 const FREE_ROUTES = [
   'login',
   'dashboard',
-  'problems-list'
 ]
 
 const FREE_ROUTES_IF_IS_LOGGED = ['dashboard']
