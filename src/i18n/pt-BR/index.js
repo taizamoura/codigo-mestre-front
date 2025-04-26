@@ -25,5 +25,12 @@ export default {
     send: 'Enviar',
     successSubmission: 'Submissão enviada com sucesso',
     errorSubmission: 'Erro ao enviar a submissão',
+    errorGetProblems: 'Erro ao busar informações do problema',
+    problems: {
+      title: 'Problemas',
+      name: 'Nome',
+      level: 'Nível', 
+      solutions: 'Soluções',
+    }
   }
 }

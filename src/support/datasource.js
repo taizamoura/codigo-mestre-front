@@ -1,6 +1,6 @@
 const detectDatasource = (domainBase) => {
   if (domainBase == null) {
-    return 'local'
+    return 'codigo_mestre'
   }
 
   const datasource = window?.location?.hostname?.replace(domainBase, '')
