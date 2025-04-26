@@ -15,6 +15,7 @@ export default {
     title: 'Dojo',
     language: 'Linguagem',
     challenges: 'Desafios',
+    pleaseSelectLanguage: 'Por favor, selecione uma linguagem',
     levels: {
       beginner: 'Iniciante',
       intermediate: 'Intermediário',

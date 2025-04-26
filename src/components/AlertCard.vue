@@ -30,16 +30,17 @@ const cardStyle = computed(() => {
     warning: "card-warning",
   }[props.type];
 });
+
 </script>
 
 <template>
   <q-card :class="cardStyle" flat>
-    <q-card-section>
-      <q-icon v-if="props.icon" :name="props.icon" size="2em" class="q-mb-md" />
-      <span v-if="props.title" class="q-mx-md">
-        {{ props.title }}
+    <q-card-section class="">
+      <q-icon v-if="props.icon" :name="props.icon" class="q-mr-sm" size="1.5rem"/>
+      <span v-if="props.title" class="text-bold">
+        <span class="text-decoration-underline">{{ props.title }}</span>:
       </span>
-      <span class="q-mx-md">
+      <span>
         {{ props.text }}
       </span>
     </q-card-section>
@@ -60,5 +61,9 @@ const cardStyle = computed(() => {
 .card-warning {
   border: var(--q-warning) solid 1px;
   color: var(--q-warning);
+}
+
+.text-decoration-underline {
+  text-decoration: underline;
 }
 </style>

@@ -1,3 +1,10 @@
 mutation AnalyzeProblem($input: ProblemAnalysisInput!) {
-  analyzeProblem(input: $input)
+  analysis: analyzeProblem(input: $input) {
+    solutionId
+    response {
+      code
+      status
+      message
+    }
+  }
 }
