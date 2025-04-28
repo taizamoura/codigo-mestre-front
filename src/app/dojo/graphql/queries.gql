@@ -2,6 +2,7 @@ query Languages {
   languages {
     id
     name
+    template
   }
 }
 

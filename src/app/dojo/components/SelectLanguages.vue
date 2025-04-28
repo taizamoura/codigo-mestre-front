@@ -23,7 +23,7 @@ async function loadLanguages() {
     .then((response) => {
       languages.value = map(response.data.languages, (item) => ({
         label: item.name,
-        value: item.id,
+        value: item,
       }));
     })
     .catch((error) => {

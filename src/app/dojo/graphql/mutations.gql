@@ -1,10 +1,20 @@
 mutation AnalyzeProblem($input: ProblemAnalysisInput!) {
   analysis: analyzeProblem(input: $input) {
-    solutionId
     response {
       code
       status
       message
+    }
+    solution {
+      lines
+      variables
+      connectives
+      jumps
+      ciclomaticComplexity
+      edges
+      nodes
+      time
+      graphSVG
     }
   }
 }

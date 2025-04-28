@@ -32,6 +32,18 @@ export default {
       name: 'Nome',
       level: 'Nível', 
       solutions: 'Soluções',
-    }
+    },
+    ciclomaticComplexity: 'Complexidade ciclomática',
+    graphRegions: 'Número de regiões do grafo',
+    graphEdges: 'Número de arestas do grafo',
+    graphVertices: 'Número de vértices',
+    jumpCommands: 'Número de comandos de desvio',
+    declaredVariables: 'Número de variáveis declaradas',
+    logicalConnectives: 'Número de conectivos lógicos',
+    usefulLines: 'Número de linhas úteis',
+    executionTimeSeconds: 'Tempo de execução (segundos)',
+    totalScore: 'Pontuação total',
+    name: 'Nome',
+    score: 'Pontuação',
   }
 }
