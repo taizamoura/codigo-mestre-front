@@ -43,7 +43,7 @@ const name = ref("Taiza Moura");
             icon="mdi-home"
             :label="$t('login.initial')"
             class="cursor-pointer q-py-md"
-            to="dashboard"
+            to="/dashboard"
           />
           <q-separator />
 
@@ -52,7 +52,7 @@ const name = ref("Taiza Moura");
             icon="mdi-sword-cross"
             :label="$t('dojo.title')"
             class="cursor-pointer q-py-md"
-            to="problems-list"
+            to="/dojo/problemas"
           />
 
           <q-separator />
