@@ -1,14 +1,10 @@
 <script setup>
 import { ref } from "vue";
 
-import { apolloClient } from "../../../../../gql/client";
-import { CreateProblem } from "../../../graphql/mutations.gql";
+
 import { i18n } from "../../../../../boot/i18n";
 
-const { t } = i18n.global;
-const createProblem = ref(false);
-const isLoadingCreateProblem = ref(false);
-const problemForm = ref({
+const defaultProblemForm = {
   title: null,
   description: null,
   category: null,
@@ -16,28 +12,27 @@ const problemForm = ref({
   outputExample: null,
   inputTest: null,
   outputTest: null,
+};
+
+const props = defineProps({
+  isLoadingCreateProblem: {
+    type: Boolean,
+    default: false,
+  },
 });
+const emit = defineEmits(["submit"]);
+
+const { t } = i18n.global;
+const createProblem = ref(false);
+const problemForm = ref({...defaultProblemForm});
 
 function submit() {
-  isLoadingCreateProblem.value = true;
-  apolloClient
-    .mutate({
-      mutation: CreateProblem,
-      variables: {
-        input: createProblem.value,
-      },
-    })
-    .then(() => {
-      createProblem.value = false;
-    })
-    .catch(() => {
-      // notifyNegative(t('dojo.errorSubmission'));
-      // console.log({ err });
-    })
-    .finally(() => {
-      isLoadingCreateProblem.value = false;
-    });
+  emit("submit", problemForm.value);
+  createProblem.value = false;
+  problemForm.value = { ...defaultProblemForm };
 }
+
+
 </script>
 
 <template>
@@ -53,7 +48,7 @@ function submit() {
         <q-form @submit="submit" class="q-gutter-md">
           <div class="row q-gutter-sm q-my-sm">
             <q-input
-              filled
+              outlined
               v-model="problemForm.title"
               :label="$t('problems.title')"
               lazy-rules
@@ -64,9 +59,8 @@ function submit() {
               class="col"
             />
 
-            {{ problemForm.category }}
             <q-select
-              filled
+              outlined
               v-model="problemForm.category"
               :label="$t('problems.category')"
               lazy-rules
@@ -83,13 +77,14 @@ function submit() {
                 { label: $t('problems.advanced'), value: 'advanced' },
               ]"
               :option-value="(item) => item.value"
+              emit-value
               class="col"
             />
           </div>
 
           <div class="row q-gutter-sm q-my-sm">
             <q-input
-              filled
+              outlined
               type="textarea"
               v-model="problemForm.description"
               :label="$t('problems.description')"
@@ -104,7 +99,7 @@ function submit() {
 
           <div class="row q-gutter-sm q-my-sm">
             <q-input
-              filled
+              outlined
               v-model="problemForm.inputExample"
               :hint="$t('problems.separateBySpace')"
               :label="$t('problems.inputExample')"
@@ -117,7 +112,7 @@ function submit() {
             />
 
             <q-input
-              filled
+              outlined
               v-model="problemForm.outputExample"
               :hint="$t('problems.separateBySpace')"
               :label="$t('problems.outputExample')"
@@ -132,7 +127,7 @@ function submit() {
 
           <div class="row q-gutter-sm q-my-sm">
             <q-input
-              filled
+              outlined
               v-model="problemForm.inputTest"
               :hint="$t('problems.separateBySpace')"
               :label="$t('problems.inputTest')"
@@ -145,7 +140,7 @@ function submit() {
             />
 
             <q-input
-              filled
+              outlined
               v-model="problemForm.outputTest"
               :hint="$t('problems.separateBySpace')"
               :label="$t('problems.outputTest')"
@@ -164,7 +159,7 @@ function submit() {
               class="q-mr-sm"
               color="primary"
               :label="$t('action.save')"
-              :loading="isLoadingCreateProblem"
+              :loading="props.isLoadingCreateProblem"
             />
           </div>
         </q-form>
@@ -176,6 +171,7 @@ function submit() {
     color="primary"
     :label="t('action.add')"
     icon="mdi-plus"
+    :loading="props.isLoadingCreateProblem"
     @click="createProblem = true"
   />
 </template>

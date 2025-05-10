@@ -7,9 +7,11 @@ import { Problems } from "../../graphql/queries.gql";
 import { i18n } from "../../../../boot/i18n";
 import ProblemsTable from "./components/ProblemsTable.vue";
 import CreateProblemDialog from "./components/CreateProblemDialog.vue";
+import { CreateProblem } from "../../graphql/mutations.gql";
 
 const { t } = i18n.global;
 const problems = ref([]);
+const isLoadingCreateProblem = ref(false);
 
 function parseProblems(problems) {
   return map(problems, (problem) => {
@@ -35,6 +37,28 @@ async function loadProblems() {
     });
 }
 
+function submit(form) {
+  isLoadingCreateProblem.value = true;
+  apolloClient
+    .mutate({
+      mutation: CreateProblem,
+      variables: {
+        input: form,
+      },
+    })
+    .catch(() => {
+      // notifyNegative(t('dojo.errorSubmission'));
+      // console.log({ err });
+    })
+    .then(() => {
+      loadProblems();
+      // notifyPositive(t('dojo.successSubmission'));
+    })
+    .finally(() => {
+      isLoadingCreateProblem.value = false;
+    });
+}
+
 onMounted(() => {
   loadProblems();
 });
@@ -42,8 +66,14 @@ onMounted(() => {
 
 <template>
   <div class="q-pa-md">
-    <div class="row justify-start">
-      <CreateProblemDialog />
+    <div class="row justify-start q-gutter-sm">
+      <q-btn
+        class="q-mb-md"
+        color="primary"
+        @click="loadProblems"
+        icon="mdi-refresh"
+      />
+      <CreateProblemDialog @submit="submit" :is-loading-create-problem="isLoadingCreateProblem"/>
     </div>
     <div>
       <ProblemsTable :items="problems"/>
