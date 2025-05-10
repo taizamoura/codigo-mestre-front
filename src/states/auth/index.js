@@ -5,6 +5,7 @@ import { apolloClient, setAuthToken } from '../../gql/client';
 import lStore from '../../support/store'
 
 import { Login } from './graphql/mutations.gql'
+import { LoadUserData } from './graphql/queries.gql'
 
 const storeID = 'auth'
 const tokenKey = 'auth:token'
@@ -19,20 +20,7 @@ export const useAuthState = defineStore(storeID, {
     return {
       token: null,
       user: null,
-      slugs: [],
       session: loadSessionFromLocalStorage(),
-      // menu: filter(
-      //   map(MENU, (modulo) => {
-      //     return {
-      //       ...modulo,
-      //       routines: filter(
-      //         modulo.routines,
-      //         (routine) => routine.noNeedLogin === true
-      //       ),
-      //     }
-      //   }),
-      //   (modulo) => !isEmpty(modulo.routines)
-      // ),
     }
   },
   getters: {
@@ -48,19 +36,12 @@ export const useAuthState = defineStore(storeID, {
     administrador({ user }) {
       return get(user, 'administrador')
     },
-    rotinas({ slugs }) {
-      return slugs
-    },
-    funcionario({ user }) {
-      return get(user, 'funcionario')
-    },
   },
   actions: {
     cleanSession() {
       this.session = {}
       this.token = null
       this.user = null
-      this.slugs = []
       localStorage.removeItem(sessionKey)
     },
     logout() {
@@ -85,15 +66,13 @@ export const useAuthState = defineStore(storeID, {
           token: data?.login.token,
         })
 
-        // await this.loadUserData(
-        //   data?.login?.token,
-        // )
+        await this.loadUserData(data?.login.token)
       } catch (err) {
         await Promise.reject(err)
       }
     },
     async loadUserData(
-      paramToken,
+      paramToken
     ) {
       const token = paramToken ?? this.token
 
@@ -104,85 +83,24 @@ export const useAuthState = defineStore(storeID, {
 
       this.$patch({ token })
 
-      // try {
-      //   const { data } = await apolloClient.query({
-      //     query: UserDataDocument,
-      //   })
+      try {
+        const { data } = await apolloClient.query({
+          query: LoadUserData,
+        })
 
-      //   const user = {
-      //     id: data?.user?.id,
-      //     nome: data?.user?.nome,
-      //     matricula: data?.user?.funcionarioMatricula,
-      //     administrador: data?.user?.administrador,
-      //     cpf: data.user?.cpf,
-      //     needToUpdatePassword:
-      //       needUpdatePassword ?? data?.user?.senhaAlterada === false,
-      //     funcionario: data?.user.funcionario,
-      //   }
+        const user = {
+          id: data?.loadData?.id,
+          nome: data?.loadData?.name,
+          admin: data?.loadData?.admin
+        }        
 
-      //   this.$patch({
-      //     user,
-      //   })
-
-      //   await this.loadUserSlugs(data?.user?.id)
-      // } catch (err) {
-      //   this.logout()
-
-      //   await Promise.reject(err)
-      // }
-    },
-    async loadUserSlugs(userId) {
-      if (userId == null) {
+        this.$patch({
+          user,
+        })
+      } catch (err) {
         this.logout()
-        return
+        await Promise.reject(err)
       }
-
-      // try {
-      //   const { data } = await apolloClient.query({
-      //     query: GetSlugsByUserDocument,
-      //     variables: {
-      //       userId: Number(userId),
-      //     },
-      //   })
-
-      //   this.$patch({
-      //     slugs: data?.slugs,
-      //   })
-
-      //   this.loadMenu(data?.slugs)
-      // } catch (err) {
-      //   this.logout()
-
-      //   await Promise.reject(err)
-      // }
-    },
-    loadMenu(slugs) {
-      console.log({ slugs })
-      // const userHasSlug = (slug) => {
-      //   return includes(slugs, slug)
-      // }
-
-      // const hasPermissionToSlug = ({ slug }) => {
-      //   return userHasSlug(slug) || this.user?.administrador === true
-      // }
-
-      // this.$patch({
-      //   menu: filter(
-      //     map(MENU, (modulo) => {
-      //       return {
-      //         ...modulo,
-      //         routines: filter(
-      //           modulo.routines,
-      //           (routine) =>
-      //             hasPermissionToSlug(routine) ||
-      //             routine.noNeedLogin === true ||
-      //             routine.freeRoute === true
-      //         ),
-      //       }
-      //     }),
-      //     (modulo) => !isEmpty(modulo.routines)
-      //   ),
-      // })
     },
     useSession(route, params) {
       this.session[route] = { ...this.session[route], ...params }

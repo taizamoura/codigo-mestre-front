@@ -18,3 +18,9 @@ mutation AnalyzeProblem($input: ProblemAnalysisInput!) {
     }
   }
 }
+
+mutation CreateProblem($input: ProblemInput!) {
+  createProblem(input: $input) {
+    id
+  }
+}

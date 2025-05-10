@@ -1,0 +1,7 @@
+query LoadUserData {
+  loadData {
+    id
+    name
+    admin
+  }
+}

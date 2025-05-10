@@ -10,7 +10,7 @@ function toggleDrawer() {
   drawer.value = !drawer.value;
 }
 
-const name = ref("Taiza Moura");
+const name = ref(store.user?.nome);
 </script>
 
 <template>
@@ -29,7 +29,7 @@ const name = ref("Taiza Moura");
 
     <q-drawer v-model="drawer" show-if-above bordered class="bg-secondary text-white shadow-2" elevated>
       <div class="flex items-center q-pa-md">
-        <q-avatar color="primary" text-color="white" size="2.6rem">
+        <q-avatar v-if="name" color="primary" text-color="white" size="2.6rem">
           <span class="text-bold">{{ name[0] }}</span>
         </q-avatar>
         <span class="text-subtitle1 text-bold q-ml-md">{{ name }}</span>
@@ -57,12 +57,12 @@ const name = ref("Taiza Moura");
 
           <q-separator />
 
-          <MenuItem
+          <!-- <MenuItem
             is-dense
             icon="mdi-cog"
             :label="$t('configuration.title')"
             class="cursor-pointer q-py-md"
-          />
+          /> -->
         </div>
     </q-drawer>
 

@@ -2,8 +2,8 @@
 import { onMounted, ref } from "vue";
 import { map } from "lodash-es";
 
-import { apolloClient } from "../../../gql/client";
-import { Languages } from "../graphql/queries.gql";
+import { apolloClient } from "../../../../../gql/client";
+import { Languages } from "../../../graphql/queries.gql";
 
 const props = defineProps({
   value: {

@@ -1,10 +1,9 @@
 <script setup>
-// import { ref } from 'vue';
 import{ useRouter } from 'vue-router';
+import { loginState } from '../lib';
 
 const router = useRouter()
 
-import { loginState } from '../lib';
 
 const { model, login } = loginState();
 
