@@ -7,8 +7,8 @@ import { AnalyzeProblem } from "../../graphql/mutations.gql";
 // import { notifyNegative } from "src/helpers/notify";
 import AlertCard from "../../../../components/AlertCard.vue";
 import { SUCCESS_CODE } from "../../lib";
-import DevelopmentSpace from "./components/development-space/Index.vue"
-import CodeAnalysis from "./components/code-analysis/Index.vue"
+import DevelopmentSpace from "./components/development-space/Index.vue";
+import CodeAnalysis from "./components/code-analysis/Index.vue";
 
 const props = defineProps({
   problemId: {
@@ -118,7 +118,10 @@ onMounted(() => {
     </div>
 
     <q-slide-transition>
-      <CodeAnalysis v-if="codeAnalysis?.code === SUCCESS_CODE" />
+      <CodeAnalysis
+        v-if="codeAnalysis?.code === SUCCESS_CODE"
+        :solution="codeSolution"
+      />
     </q-slide-transition>
   </div>
 </template>

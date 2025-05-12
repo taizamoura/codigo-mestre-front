@@ -6,15 +6,12 @@ mutation AnalyzeProblem($input: ProblemAnalysisInput!) {
       message
     }
     solution {
+      time
       lines
       variables
-      connectives
-      jumps
-      ciclomaticComplexity
-      edges
-      nodes
-      time
-      graphSVG
+      logicalConnectives
+      comparatives
+      diversions
     }
   }
 }

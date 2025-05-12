@@ -18,23 +18,30 @@ const props = defineProps({
       <q-separator />
       <div>
         <span class="text-bold text-subtitle-1"
-          >{{ $t("dojo.logicalConnectives") }}:
-        </span>
-        {{ props.solution?.connectives }}
-      </div>
-      <q-separator />
-      <div>
-        <span class="text-bold text-subtitle-1"
-          >{{ $t("dojo.declaredVariables") }}:
+          >{{ $t("dojo.variables") }}:
         </span>
         {{ props.solution?.variables }}
       </div>
       <q-separator />
       <div>
         <span class="text-bold text-subtitle-1"
-          >{{ $t("dojo.jumpCommands") }}:
+          >{{ $t("dojo.diversions") }}:
         </span>
-        {{ props.solution?.jumpCommands }}
+        {{ props.solution?.diversions }}
+      </div>
+      <q-separator />
+      <div>
+        <span class="text-bold text-subtitle-1"
+          >{{ $t("dojo.logicalConnectives") }}:
+        </span>
+        {{ props.solution?.logicalConnectives }}
+      </div>
+      <q-separator />
+      <div>
+        <span class="text-bold text-subtitle-1"
+          >{{ $t("dojo.comparatives") }}:
+        </span>
+        {{ props.solution?.comparatives }}
       </div>
       <q-separator />
       <div>
@@ -44,26 +51,6 @@ const props = defineProps({
         {{ props.solution?.time }}
       </div>
       <q-separator />
-      <div>
-        <span class="text-bold text-subtitle-1"
-          >{{ $t("dojo.graphEdges") }}:
-        </span>
-        {{ props.solution?.edges }}
-      </div>
-      <q-separator />
-      <div>
-        <span class="text-bold text-subtitle-1"
-          >{{ $t("dojo.graphVertices") }}:
-        </span>
-        {{ props.solution?.nodes }}
-      </div>
-      <q-separator />
-      <div>
-        <span class="text-bold text-subtitle-1"
-          >{{ $t("dojo.ciclomaticComplexity") }}:
-        </span>
-        {{ props.solution?.ciclomaticComplexity }}
-      </div>
 
       <q-card class="text-bold text-h6 text-primary">
         <span>{{ $t("dojo.totalScore") }}:</span> <span>10</span>

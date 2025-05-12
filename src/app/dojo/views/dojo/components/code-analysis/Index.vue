@@ -12,7 +12,7 @@ const props = defineProps({
 
 <template>
   <q-card class="flex col border" flat bordered>
-    <div class="svg-container" v-html="props.solution?.graphSVG"></div>
+    <!-- <div class="svg-container" v-html="props.solution?.graphSVG"></div> -->
   </q-card>
 
   <div class="row q-mt-md">
