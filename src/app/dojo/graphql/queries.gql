@@ -27,3 +27,33 @@ query GetProblem($id: ID!) {
     outputExample
   }
 }
+
+query GetSolution($solutionId: Int!) {
+  solution: getSolution(solutionId: $solutionId) {
+    id
+    controlFlowCommands
+    logicalOperators
+    comparisonsOperators
+    variables
+    lines
+    executionTimeSeconds
+    cyclomaticComplexity
+    average
+    graph
+    code
+  }
+}
+
+query GetRankingByProblem($problemId: Int!) {
+  ranking: getRankingByProblem(problemId: $problemId) {
+    rank
+    user {
+      id
+      name
+    }
+    score
+    graph
+  }
+}
+
+

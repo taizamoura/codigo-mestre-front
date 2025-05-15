@@ -5,14 +5,16 @@ mutation AnalyzeProblem($input: ProblemAnalysisInput!) {
       status
       message
     }
-    solution {
-      time
-      lines
-      variables
-      logicalConnectives
-      comparatives
-      diversions
-    }
+    solution { id}
+    # solution {
+    #   time
+    #   lines
+    #   variables
+    #   logicalConnectives
+    #   comparatives
+    #   diversions
+    #   graph
+    # }
   }
 }
 
