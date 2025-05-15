@@ -8,6 +8,7 @@ import { i18n } from "../../../../boot/i18n";
 import ProblemsTable from "./components/ProblemsTable.vue";
 import CreateProblemDialog from "./components/CreateProblemDialog.vue";
 import { CreateProblem } from "../../graphql/mutations.gql";
+import { notifyPositive, notifyNegative } from "src/helpers/notify";
 
 const { t } = i18n.global;
 const problems = ref([]);
@@ -32,8 +33,8 @@ async function loadProblems() {
     .then((response) => {
       problems.value = parseProblems(response.data.problems);
     })
-    .catch((error) => {
-      console.error("Error fetching languages:", error);
+    .catch(() => {
+      notifyNegative('Houve um erro carregar os problemas');
     });
 }
 
@@ -47,12 +48,11 @@ function submit(form) {
       },
     })
     .catch(() => {
-      // notifyNegative(t('dojo.errorSubmission'));
-      // console.log({ err });
+      notifyNegative('Houve um erro ao criar o problema');
     })
     .then(() => {
       loadProblems();
-      // notifyPositive(t('dojo.successSubmission'));
+      notifyPositive('Problema criado com sucesso!');
     })
     .finally(() => {
       isLoadingCreateProblem.value = false;
