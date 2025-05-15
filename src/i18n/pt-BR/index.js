@@ -12,6 +12,10 @@ export default {
     passwordRequired: "Senha é obrigatória",
     initial: "Início",
     welcome: "Bem-vindo(a), {name}!",
+    error: {
+      invalidParameter: 'Credenciais inválidas',
+      generic: 'Erro ao fazer login',
+    }
   },
   configuration: {
     title: "Configurações",
