@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from "vue";
 import { i18n } from "../../../../../../../boot/i18n";
 
 const props = defineProps({
@@ -11,40 +12,46 @@ const props = defineProps({
 const { t } = i18n.global;
 const columns = [
   {
-    name: "id",
+    name: "rank",
+    field: "rank",
     label: "#",
     align: "left",
     sortable: false,
   },
   {
-    name: "name",
+    name: "user",
+    field: "user",
     label: t("dojo.name"),
     align: "left",
     sortable: false,
   },
   {
     name: "score",
+    field: "score",
     label: t("dojo.score"),
-    align: "left",
-    sortable: false,
-  },
-  {
-    name: "view",
-    align: "center",
+    align: "right",
     sortable: false,
   },
 ];
+const parsedItems = computed(() => {
+  return props.items.map((item) => {
+    return {
+      ...item,
+      user: item.user.name,
+    };
+  });
+});
+
 </script>
 
 <template>
   <q-table
     flat
-    bordered
-    :rows="props.items"
-    title="Ranking"
+    :rows="parsedItems"
     :columns="columns"
     row-key="title"
     color="amber"
-    table-class="cursor-pointer"
+    table-class="cursor-pointer text-black"
+    table-header-class="bg-blue-primary text-white"
   />
 </template>
