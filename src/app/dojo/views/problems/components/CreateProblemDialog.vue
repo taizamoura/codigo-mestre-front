@@ -1,8 +1,7 @@
 <script setup>
 import { ref } from "vue";
 
-
-import { i18n } from "../../../../../boot/i18n";
+import { i18n } from "src/boot/i18n";
 
 const defaultProblemForm = {
   title: null,
@@ -24,15 +23,13 @@ const emit = defineEmits(["submit"]);
 
 const { t } = i18n.global;
 const createProblem = ref(false);
-const problemForm = ref({...defaultProblemForm});
+const problemForm = ref({ ...defaultProblemForm });
 
 function submit() {
   emit("submit", problemForm.value);
   createProblem.value = false;
   problemForm.value = { ...defaultProblemForm };
 }
-
-
 </script>
 
 <template>

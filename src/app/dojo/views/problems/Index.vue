@@ -34,7 +34,7 @@ async function loadProblems() {
       problems.value = parseProblems(response.data.problems);
     })
     .catch(() => {
-      notifyNegative('Houve um erro carregar os problemas');
+      notifyNegative("Houve um erro carregar os problemas");
     });
 }
 
@@ -48,11 +48,11 @@ function submit(form) {
       },
     })
     .catch(() => {
-      notifyNegative('Houve um erro ao criar o problema');
+      notifyNegative("Houve um erro ao criar o problema");
     })
     .then(() => {
       loadProblems();
-      notifyPositive('Problema criado com sucesso!');
+      notifyPositive("Problema criado com sucesso!");
     })
     .finally(() => {
       isLoadingCreateProblem.value = false;
@@ -73,10 +73,13 @@ onMounted(() => {
         @click="loadProblems"
         icon="mdi-refresh"
       />
-      <CreateProblemDialog @submit="submit" :is-loading-create-problem="isLoadingCreateProblem"/>
+      <CreateProblemDialog
+        @submit="submit"
+        :is-loading-create-problem="isLoadingCreateProblem"
+      />
     </div>
     <div>
-      <ProblemsTable :items="problems"/>
+      <ProblemsTable :items="problems" />
     </div>
   </div>
 </template>
