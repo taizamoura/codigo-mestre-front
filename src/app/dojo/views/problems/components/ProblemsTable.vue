@@ -45,8 +45,8 @@ const columns = [
 
 function toDesenv(problem) {
   router.push({
-    name: "dojo-desenvolvimento",
-    params: { problemId: problem.id },
+    name: "dojo",
+    params: { step: 'desenvolvimento', problemId: problem.id },
   });
 }
 

@@ -12,10 +12,10 @@ export default () => {
       name: "problems-list",
     },
     {
-      path: "/dojo/desenvolvimento/:problemId",
+      path: "/dojo/:step/:problemId/:solutionId?",
       component: Dojo,
-      name: "dojo-desenvolvimento",
+      name: "dojo",
       props: true,
-    }
+    },
   ]
 }
