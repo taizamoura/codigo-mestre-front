@@ -17,9 +17,9 @@ async function onSubmit() {
 
 <template>
   <div class="bg-black window-height">
-    <div class="column justify-center items-center window-height">
+    <div class="column bg justify-center items-center window-height">
       <div class="row justify-center items-center">
-        <q-form @submit="onSubmit" class="bg-white col-4 text-center card">
+        <q-form @submit="onSubmit" class="bg-white col-4 text-center card sombra">
           <div class="row justify-center q-ma-md q-mb-none">
             <img class="col-10" src="/img/codigo-mestre.png" />
           </div>
@@ -59,12 +59,12 @@ async function onSubmit() {
               color="primary"
             />
           </div>
+          <div class="text-center text-bold q-mb-md">
+            {{ $t("slogan") }}
+          </div>
         </q-form>
       </div>
 
-      <div class="text-center text-white q-mt-md">
-        {{ $t("slogan") }}
-      </div>
     </div>
   </div>
 </template>
@@ -78,7 +78,14 @@ async function onSubmit() {
   border-radius: 10px;
 }
 
-/* .negative-margin {
-  margin-top: -80px;
-} */
+.bg {
+  background-image: url(/img/mestre-contorno.png);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.sombra {
+  box-shadow:
+    0 0px 100px rgba(255, 0, 0, 0.6)
+}
 </style>
