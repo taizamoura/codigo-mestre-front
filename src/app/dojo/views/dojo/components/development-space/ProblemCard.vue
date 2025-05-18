@@ -8,7 +8,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <q-card class="col border" flat bordered>
+  <q-card class="col" bordered>
     <q-card-section>
       <div class="text-h6">{{ props.problem?.title }}</div>
       <div class="text-subtitle-1">
@@ -33,10 +33,3 @@ const props = defineProps({
     </q-card-section>
   </q-card>
 </template>
-
-<style scoped>
-.border {
-  border: 2px solid #b22222;
-  border-radius: 8px;
-}
-</style>
