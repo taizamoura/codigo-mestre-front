@@ -2,44 +2,63 @@
 import { ref, watch } from "vue";
 import MonacoEditor from "monaco-editor-vue3";
 
-import SelectLanguages from "../SelectLanguages.vue";
-
 const props = defineProps({
   isLoadingAnalysis: {
     type: Boolean,
     default: false,
   },
+  problem: {
+    type: Object,
+    default: () => ({}),
+  },
 });
 const emit = defineEmits(["submit"]);
+const languageC = { label: "C (Clang 7.0.1)", value: 75 };
 
 const language = ref(null);
-const codigo = ref(null);
+const codigo = ref(`#include <stdio.h>
+
+int main() {
+    /* sua lógica */
+    return 0;
+}`);
 
 async function submit() {
   emit("submit", { language: language.value, code: codigo.value });
 }
 
 watch(
-  () => language.value,
+  () => props.problem?.solution?.code,
   (newValue) => {
     if (newValue) {
-      codigo.value = newValue.template;
+      codigo.value = newValue;
     }
   },
   { deep: true }
 );
 
+// watch(
+//   () => language.value,
+//   (newValue) => {
+//     if (newValue) {
+//       codigo.value = newValue.template;
+//     }
+//   },
+//   { deep: true }
+// );
 </script>
 
 <template>
-  <q-card flat class="col border">
+  <q-card class="col">
     <q-form @submit="submit">
       <div class="row q-ml-lg q-my-sm">
-        <SelectLanguages
-          v-model="language"
-          class="col-5"
-          lazy-rules
-          :rules="[(val) => val !== null || $t('dojo.pleaseSelectLanguage')]"
+        <q-select
+          :model-value="languageC"
+          :label="$t('dojo.language')"
+          outlined
+          dense
+          :options="[languageC]"
+          disable
         />
       </div>
       <div class="editor-container">
@@ -57,11 +76,12 @@ watch(
 
       <div class="flex justify-end">
         <q-btn
-          class="q-ma-sm"
-          :label="$t('dojo.send')"
+          class="q-ma-sm border"
           color="primary"
+          :label="$t('dojo.send')"
           :loading="props.isLoadingAnalysis"
           type="submit"
+          icon="mdi-play"
         />
       </div>
     </q-form>
@@ -75,7 +95,6 @@ watch(
 }
 
 .border {
-  border: 2px solid #b22222;
-  border-radius: 8px;
+  border: 8px;
 }
 </style>
