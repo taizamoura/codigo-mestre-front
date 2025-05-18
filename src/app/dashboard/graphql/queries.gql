@@ -1,0 +1,11 @@
+query GetRanking {
+  ranking: getRanking {
+    rank
+    user {
+      id
+      name
+    }
+    score
+  }
+}
+
