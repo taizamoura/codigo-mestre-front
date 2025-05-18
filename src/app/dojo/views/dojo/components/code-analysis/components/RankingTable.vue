@@ -52,6 +52,9 @@ const parsedItems = computed(() => {
     row-key="title"
     color="amber"
     table-class="cursor-pointer text-black"
-    table-header-class="bg-blue-primary text-white"
+    table-header-class="bg-orange-8 text-white"
+    dense
+    hide-pagination
+    :pagination="{ rowsPerPage: -1 }"
   />
 </template>
