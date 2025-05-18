@@ -160,7 +160,10 @@ watch(
     if (step === ROUTES.solucao && props.solutionId) {
       await getSolution();
       await getRanking();
+      return;
     }
+
+    getProblem();
   }
 );
 
@@ -201,6 +204,7 @@ onMounted(() => {
         v-if="isSolucao"
         :solution="codeSolution"
         :ranking="ranking"
+        :problem-id="problemId"
       />
     </q-slide-transition>
   </div>
@@ -210,11 +214,6 @@ onMounted(() => {
 .editor-container {
   height: 300px;
   border: 2px solid #e0e0e0;
-}
-
-.border {
-  border: 2px solid #b22222;
-  border-radius: 8px;
 }
 
 .svg-container svg {
