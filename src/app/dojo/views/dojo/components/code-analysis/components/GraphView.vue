@@ -1,38 +1,68 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
-import Viz from '@aduh95/viz.js';
+import Viz from "viz.js";
+import { onMounted, ref, watch } from "vue";
+import { Module, render } from "viz.js/full.render.js";
 
 const props = defineProps({
-  dot: {
+  graph: {
     type: String,
-    required: true
-  }
+    required: true,
+  },
 });
 
-const svg = ref('');
-
-async function renderGraph() {
-  try {
-    svg.value = await Viz(props.dot, { format: 'svg' });
-  } catch (e) {
-    svg.value = '<p>Erro ao gerar grafo</p>';
-    console.error(e);
+const graphContainer = ref(null);
+let viz;
+const renderGraph = async () => {
+  if (!viz) {
+    viz = new Viz({ Module, render });
   }
-}
 
-onMounted(renderGraph);
-watch(() => props.dot, renderGraph);
+  try {
+    const cleanDot = (dot) => {
+      return dot
+        .replace(/\r\n/g, "\n") // converte \r\n para \n
+        .replace(/\t/g, "  ") // substitui tabs por espaços
+        .trim(); // remove espaços extras no início/fim
+    };
+    const svg = await viz.renderString(cleanDot(props?.graph));
+    console.log({ svg });
+    if (graphContainer.value) {
+      graphContainer.value.innerHTML = svg;
+    }
+  } catch (error) {
+    console.error("Erro ao renderizar o grafo:", error);
+  }
+};
+
+onMounted(() => {
+  renderGraph();
+});
+
+watch(
+  () => props?.graph,
+  () => {
+    renderGraph();
+  }
+);
 </script>
 
 <template>
-  <div v-html="svg" class="cfg-graph"></div>
+  <div class="q-pa-md graph-wrapper" ref="graphContainer">
+    {{ graphContainer }}
+  </div>
 </template>
 
 <style scoped>
-.cfg-graph {
-  overflow: auto;
+.graph-wrapper {
+  width: 100%;
+  overflow-x: auto; /* Garante que nada estoure */
+}
+
+.graph-wrapper svg {
   max-width: 100%;
-  border: 1px solid #ccc;
-  padding: 1rem;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
 }
 </style>

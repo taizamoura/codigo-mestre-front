@@ -1,10 +1,11 @@
 <script setup>
-import Viz from "viz.js";
-import { onMounted, ref, watch } from "vue";
-import { Module, render } from "viz.js/full.render.js";
+import { computed } from "vue";
+import { useRouter } from "vue-router";
 
+import { useAuthState } from "src/states/auth";
 import RankingTable from "./components/RankingTable.vue";
 import MetricsCard from "./components/MetricsCard.vue";
+import GraphView from "./components/GraphView.vue";
 
 const props = defineProps({
   solution: {
@@ -15,60 +16,45 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  problemId: {
+    type: String,
+    required: true,
+  },
 });
 
-const graphContainer = ref(null);
-let viz;
-const renderGraph = async () => {
-  if (!viz) {
-    viz = new Viz({ Module, render });
-  }
+const store = useAuthState();
+const router = useRouter();
 
-  try {
-    const cleanDot = (dot) => {
-      return dot
-        .replace(/\r\n/g, "\n") // converte \r\n para \n
-        .replace(/\t/g, "  ") // substitui tabs por espaços
-        .trim(); // remove espaços extras no início/fim
-    };
-    const svg = await viz.renderString(cleanDot(props.solution?.graph));
-    if (graphContainer.value) {
-      graphContainer.value.innerHTML = svg;
-    }
-  } catch (error) {
-    console.error("Erro ao renderizar o grafo:", error);
-  }
-};
+function toDesenv() {
+  router.push({
+    name: "dojo",
+    params: { step: "desenvolvimento", problemId: props.problemId },
+  });
+}
 
-onMounted(() => {
-  renderGraph();
+const usersGrafos = computed(() => {
+  return props.ranking.filter((item) => item?.user?.id !== store.user?.id);
 });
-
-watch(
-  () => props.solution?.graph,
-  () => {
-    renderGraph();
-  }
-);
 </script>
 
 <template>
   <div class="row">
     <div class="col-4">
       <MetricsCard :solution="props.solution" :ranking="ranking" />
-      <q-card flat class="q-mt-md border">
+      <q-card class="q-mt-md border">
         <q-card-section class="text-center bg-primary text-white q-pa-xs">
           <span class="text-h6">Ranking</span>
         </q-card-section>
-        <RankingTable :items="ranking" />
+        <RankingTable :items="ranking" class="ranking-table-class" />
       </q-card>
 
-      <div class="row justify-start">
+      <div class="row justify-start q-mt-md">
         <q-btn
-          class="q-mb-md"
+          class="col border q-mb-md"
           color="primary"
           label="Tentar Novamente"
           icon="mdi-refresh"
+          @click="toDesenv"
         />
       </div>
     </div>
@@ -76,10 +62,31 @@ watch(
     <div class="col-8 q-pl-md">
       <q-card class="border">
         <q-card-section class="text-center bg-primary text-white q-pa-xs">
-          <span class="text-h6">Seu resultado</span>
+          <span class="text-h6">Seu grafo de fluxo de controle</span>
         </q-card-section>
-        <div class="q-pa-md graph-wrapper" ref="graphContainer"></div>
+        <GraphView :graph="props?.solution?.graph" />
       </q-card>
+
+      <div class="solutions-card">
+        <q-card class="border q-mt-sm">
+          <q-card-section class="text-center bg-primary text-white q-pa-xs">
+            <span class="text-h6">Grafos de outros soluções</span>
+          </q-card-section>
+
+          <q-card
+            v-for="user in usersGrafos"
+            :key="user?.user?.id"
+            class="q-pa-sm border"
+          >
+            <q-card-section
+              class="bg-orange-8 text-white text-subtitle1 q-pa-xs"
+            >
+              {{ user?.user?.name }}
+            </q-card-section>
+            <GraphView :graph="user?.graph" />
+          </q-card>
+        </q-card>
+      </div>
     </div>
   </div>
 </template>
@@ -101,12 +108,6 @@ watch(
   display: block;
 }
 
-/* .graph-wrapper svg {
-  transform: scale(0.8);
-  transform-origin: top left;
-  border-radius: 8px;
-} */
-
 .graph-wrapper {
   width: 100%;
   overflow-x: auto; /* Garante que nada estoure */
@@ -118,5 +119,15 @@ watch(
   display: block;
   margin: 0 auto;
   border-radius: 8px;
+}
+
+.ranking-table-class {
+  max-height: 160px;
+  /* overflow-y: scroll; */
+}
+
+.solutions-card {
+  max-height: 160px !important;
+  /* overflow-y: scroll; */
 }
 </style>
