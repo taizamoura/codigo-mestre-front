@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import { map } from "lodash-es";
+import { map, isNil } from "lodash-es";
 
 import { apolloClient } from "../../../../gql/client";
 import { Problems } from "../../graphql/queries.gql";
@@ -20,7 +20,9 @@ function parseProblems(problems) {
       id: problem.id,
       title: problem.title,
       category: t(`dojo.levels.${[problem.category]}`),
-      solutions: problem.solutions,
+      solution: problem.solution,
+      totalSolutions: problem.totalSolutions,
+      solved: !isNil(problem?.solution?.id),
     };
   });
 }
@@ -67,15 +69,16 @@ onMounted(() => {
 <template>
   <div class="q-pa-md">
     <div class="row justify-start q-gutter-sm">
+      <CreateProblemDialog
+        @submit="submit"
+        :is-loading-create-problem="isLoadingCreateProblem"
+      />
       <q-btn
         class="q-mb-md"
         color="primary"
         @click="loadProblems"
         icon="mdi-refresh"
-      />
-      <CreateProblemDialog
-        @submit="submit"
-        :is-loading-create-problem="isLoadingCreateProblem"
+        dense
       />
     </div>
     <div>
