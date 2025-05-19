@@ -3,5 +3,6 @@ query LoadUserData {
     id
     name
     admin
+    institution
   }
 }
