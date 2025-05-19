@@ -33,8 +33,11 @@ export const useAuthState = defineStore(storeID, {
     id({ user }) {
       return get(user, 'id')
     },
-    administrador({ user }) {
-      return get(user, 'administrador')
+    admin({ user }) {
+      return get(user, 'admin')
+    },
+    institution({ user }) {
+      return get(user, 'institution')
     },
   },
   actions: {
@@ -91,7 +94,8 @@ export const useAuthState = defineStore(storeID, {
         const user = {
           id: data?.loadData?.id,
           nome: data?.loadData?.name,
-          admin: data?.loadData?.admin
+          admin: data?.loadData?.admin,
+          institution: data?.loadData?.institution,
         }        
 
         this.$patch({
