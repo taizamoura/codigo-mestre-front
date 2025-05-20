@@ -77,7 +77,7 @@ async function submit({ language, code }) {
       variables: {
         input: {
           problemId: props.problemId,
-          languageId: language.id,
+          languageId: language,
           code,
         },
       },

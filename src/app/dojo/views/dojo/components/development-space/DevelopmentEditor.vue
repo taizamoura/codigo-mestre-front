@@ -15,7 +15,6 @@ const props = defineProps({
 const emit = defineEmits(["submit"]);
 const languageC = { label: "C (Clang 7.0.1)", value: 75 };
 
-const language = ref(null);
 const codigo = ref(`#include <stdio.h>
 
 int main() {
@@ -24,7 +23,7 @@ int main() {
 }`);
 
 async function submit() {
-  emit("submit", { language: language.value, code: codigo.value });
+  emit("submit", { language: languageC.value, code: codigo.value });
 }
 
 watch(
