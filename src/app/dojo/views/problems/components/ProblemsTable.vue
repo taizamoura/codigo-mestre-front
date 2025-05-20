@@ -75,6 +75,8 @@ function toDesenv(problem) {
     row-key="title"
     color="primary"
     table-class="cursor-pointer"
+    hide-pagination
+    :pagination="{ rowsPerPage: -1 }"
   >
     <template v-slot:body="props">
       <q-tr :props="props" @click="toDesenv(props.row)">
