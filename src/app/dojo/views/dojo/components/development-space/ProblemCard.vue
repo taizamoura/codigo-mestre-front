@@ -19,17 +19,33 @@ const props = defineProps({
     <q-separator inset />
 
     <q-card-section>
-      {{ props.problem?.description }}
+      <span>{{ props.problem?.description }}</span>
 
-      <div class="row text-black text-bold justify-around">
-        <span class="text-uppercase"> {{ $t("dojo.inputExample") }}</span>
-        <span class="text-uppercase"> {{ $t("dojo.outputExample") }}</span>
-      </div>
-
-      <div class="row text-black justify-around">
-        <span class="uppercase"> {{ props.problem?.inputExample }}</span>
-        <span class="uppercase"> {{ props.problem?.outputExample }}</span>
-      </div>
+      <q-markup-table separator="cell" flat bordered class="q-mt-sm" dense>
+        <thead>
+          <tr>
+            <th class="text-uppercase">
+              {{ $t("dojo.inputExample") }}
+            </th>
+            <th class="text-uppercase">
+              {{ $t("dojo.outputExample") }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="(example, index) in props.problem?.inputOutputExample"
+            :key="index"
+          >
+            <td class="q-pa-none q-ma-none">
+              {{ example?.input }}
+            </td>
+            <td>
+              {{ example?.output }}
+            </td>
+          </tr>
+        </tbody>
+      </q-markup-table>
     </q-card-section>
   </q-card>
 </template>

@@ -12,8 +12,6 @@ query Problems {
     title
     description
     category
-    inputExample
-    outputExample
     totalSolutions
     solution {
       id
@@ -27,8 +25,7 @@ query GetProblem($id: ID!) {
     title
     description
     category
-    inputExample
-    outputExample
+    inputOutputExample
     solution {
       languageId
       code
@@ -63,5 +60,3 @@ query GetRankingByProblem($problemId: Int!) {
     graph
   }
 }
-
-
