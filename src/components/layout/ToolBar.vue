@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from "vue";
+import { first } from "lodash";
+import { computed, ref } from "vue";
 import MenuItem from "./MenuItem.vue";
 import { useAuthState } from "src/states/auth";
 
@@ -12,6 +13,19 @@ function toggleDrawer() {
 
 const name = ref(store.user?.nome);
 const institution = ref(store.user?.institution);
+
+const imageAvatar = computed(() => {
+  return `/img/avatar-${store.user.sex.toLowerCase()}.png`;
+});
+
+const nameAvatar = computed(() => {
+  if (name.value.length > 16) {
+    return (
+      name.value.split(" ")[0] + " " + first(name.value.split(" ")[1]) + "."
+    );
+  }
+  return name.value;
+});
 </script>
 
 <template>
@@ -38,10 +52,10 @@ const institution = ref(store.user?.institution);
     >
       <div class="flex items-center q-pa-md">
         <q-avatar v-if="name" color="primary" text-color="white" size="4rem">
-          <img class="col-10" src="/img/avatar-m.png" />
+          <img class="col-10" :src="imageAvatar" />
         </q-avatar>
         <div class="column">
-          <span class="text-subtitle1 text-bold q-ml-md">{{ name }}</span>
+          <span class="text-subtitle1 text-bold q-ml-md">{{ nameAvatar }}</span>
           <span class="q-ml-md q-pt-none">{{ institution }}</span>
         </div>
       </div>

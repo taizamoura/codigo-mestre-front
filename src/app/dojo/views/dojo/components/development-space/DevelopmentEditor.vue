@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import MonacoEditor from "monaco-editor-vue3";
 
 const props = defineProps({
@@ -25,6 +25,12 @@ int main() {
 async function submit() {
   emit("submit", { language: languageC.value, code: codigo.value });
 }
+
+onMounted(() => {
+  if (props.problem?.solution?.code) {
+    codigo.value = props.problem.solution.code;
+  }
+});
 
 watch(
   () => props.problem?.solution?.code,

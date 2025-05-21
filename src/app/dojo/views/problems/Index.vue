@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import { map, isNil } from "lodash-es";
 
 import { apolloClient } from "../../../../gql/client";
@@ -9,6 +9,13 @@ import ProblemsTable from "./components/ProblemsTable.vue";
 import CreateProblemDialog from "./components/CreateProblemDialog.vue";
 import { CreateProblem } from "../../graphql/mutations.gql";
 import { notifyPositive, notifyNegative } from "src/helpers/notify";
+import { useAuthState } from "src/states/auth";
+
+const store = useAuthState();
+
+const isAdmin = computed(() => {
+  return store.user?.admin;
+});
 
 const { t } = i18n.global;
 const problems = ref([]);
@@ -70,6 +77,7 @@ onMounted(() => {
   <div class="q-pa-md">
     <div class="row justify-start q-gutter-sm">
       <CreateProblemDialog
+        v-if="isAdmin"
         @submit="submit"
         :is-loading-create-problem="isLoadingCreateProblem"
       />

@@ -67,19 +67,22 @@ const usersGrafos = computed(() => {
         <GraphView :graph="props?.solution?.graph" />
       </q-card>
 
-      <div class="solutions-card">
-        <q-card class="border q-mt-sm">
+      <div v-if="!!usersGrafos.length" class="solutions-card">
+        <q-card
+          :style="{ height: '55vh', overflowY: 'scroll' }"
+          class="border q-mt-sm"
+        >
           <q-card-section class="text-center bg-primary text-white q-pa-xs">
-            <span class="text-h6">Grafos de outros soluções</span>
+            <span class="text-h6">Grafos de outras soluções</span>
           </q-card-section>
 
           <q-card
             v-for="user in usersGrafos"
             :key="user?.user?.id"
-            class="q-pa-sm border"
+            class="border"
           >
             <q-card-section
-              class="bg-orange-8 text-white text-subtitle1 q-pa-xs"
+              class="bg-orange-8 text-white text-subtitle1 q-pa-xs text-bold text-center"
             >
               {{ user?.user?.name }}
             </q-card-section>

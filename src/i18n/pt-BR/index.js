@@ -13,9 +13,9 @@ export default {
     initial: "Início",
     welcome: "Bem-vindo(a), {name}!",
     error: {
-      invalidParameter: 'Credenciais inválidas',
-      generic: 'Erro ao fazer login',
-    }
+      invalidParameter: "Credenciais inválidas",
+      generic: "Erro ao fazer login",
+    },
   },
   configuration: {
     title: "Configurações",
@@ -48,9 +48,9 @@ export default {
     comparatives: "Nº de operadores comparativos",
     usefulLines: "Nº de linhas úteis",
     executionTimeSeconds: "Tempo de execução (segundos)",
-    totalScore: "Pontuação total",
+    totalScore: "Média total",
     name: "Nome",
-    score: "Pontuação",
+    score: "Média",
   },
   problems: {
     add: "Adicionar problema",

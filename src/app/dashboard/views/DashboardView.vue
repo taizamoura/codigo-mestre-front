@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 import { useAuthState } from "src/states/auth";
 import { i18n } from "../../../boot/i18n";
@@ -30,7 +30,7 @@ const columns = [
     name: "solutions",
     label: t("dojo.score"),
     align: "left",
-    field: (row) => row.score,
+    field: (row) => row.score.toFixed(2).replace(".", ","),
     sortable: false,
   },
 ];
@@ -48,6 +48,20 @@ async function loadRanking() {
     });
 }
 
+const messageBemVindo = computed(() => {
+  if (store.user.sex === "M") {
+    return `Bem-vindo, ${firstName}!`;
+  }
+  return `Bem-vinda, ${firstName}!`;
+});
+
+function medalEmoji(rank) {
+  if (rank === 1) return "🥇";
+  if (rank === 2) return "🥈";
+  if (rank === 3) return "🥉";
+  return "";
+}
+
 onMounted(() => {
   loadRanking();
 });
@@ -57,7 +71,7 @@ onMounted(() => {
   <div class="q-pa-md">
     <div class="row justify-start">
       <span class="text-h3 text-bold text-grey-10">
-        🥋 {{ $t("login.welcome", { name: firstName }) }}</span
+        🥋 {{ messageBemVindo }}</span
       >
       <div class="q-pa-sm text-subtitle1">
         <p>
@@ -155,7 +169,29 @@ onMounted(() => {
           dense
           hide-pagination
           :pagination="{ rowsPerPage: -1 }"
-        />
+        >
+          <template v-slot:body="props">
+            <q-tr :props="props">
+              <template v-for="col in props.cols" :key="col.name">
+                <q-td :props="props">
+                  <span v-if="col.field === 'rank'">
+                    <div v-if="Number(col.value) < 4" class="row items-center">
+                      {{ col.value }} <span>{{ medalEmoji(col.value) }}</span>
+                    </div>
+
+                    <span v-else>
+                      {{ col.value }}
+                    </span>
+                  </span>
+
+                  <span v-else>
+                    {{ col.value }}
+                  </span>
+                </q-td>
+              </template>
+            </q-tr>
+          </template>
+        </q-table>
       </q-card>
     </div>
   </div>

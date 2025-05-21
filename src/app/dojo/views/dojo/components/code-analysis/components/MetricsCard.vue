@@ -20,6 +20,18 @@ const props = defineProps({
 const rank = computed(() => {
   return props.ranking.find((item) => item?.user.id === store.user?.id);
 });
+
+const time = computed(() => {
+  return props.solution?.executionTimeSeconds
+    ? props.solution?.executionTimeSeconds.toString().replace(".", ",")
+    : 0;
+});
+
+const average = computed(() => {
+  return props.solution?.average
+    ? props.solution?.average.toFixed(2).replace(".", ",")
+    : 0;
+});
 </script>
 
 <template>
@@ -70,12 +82,12 @@ const rank = computed(() => {
         </div>
         <div class="text-caption bg-blue-grey-1">
           <span class="text-bold q-pl-sm">Tempo de execução (segundos):</span>
-          {{ props.solution?.executionTimeSeconds }}
+          {{ time }}
         </div>
 
         <div class="text-bold text-subtitle1">
-          <span class="q-pl-sm">Pontução Total:</span>
-          {{ props.solution?.average }}
+          <span class="q-pl-sm">Média:</span>
+          {{ average }}
         </div>
       </div>
     </q-card-section>

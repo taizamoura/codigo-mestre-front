@@ -4,5 +4,6 @@ query LoadUserData {
     name
     admin
     institution
+    sex
   }
 }
