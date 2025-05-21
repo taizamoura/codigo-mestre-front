@@ -6,6 +6,7 @@ import { i18n } from "../../../boot/i18n";
 import { GetRanking } from "../graphql/queries.gql";
 import { apolloClient } from "src/gql/client";
 import { notifyNegative } from "src/helpers/notify";
+import Tutorial from "./components/Tutorial.vue";
 
 const { t } = i18n.global;
 const store = useAuthState();
@@ -80,77 +81,14 @@ onMounted(() => {
             ><q-icon name="mdi-sword-cross" color="black" /> Dojo</span
           >, o campo de treinamento onde os aspirantes a mestres do código
           forjam suas habilidades com disciplina, estratégia e raciocínio
-          lógico.
-          <!-- Aqui, cada algoritmo é um combate — e cada decisão, um
-          movimento que pode levar à vitória ou à derrota.  -->
-
-          No <span class="text-bold">Código Mestre</span>, seu desafio é
+          lógico. No <span class="text-bold">Código Mestre</span>, seu desafio é
           resolver problemas algorítmicos e buscar soluções cada vez mais
-          eficientes. Mas atenção:
-          <span class="text-bold">não basta apenas funcionar</span>. Os
-          verdadeiros mestres otimizam, refinam e dominam a arte de escrever
-          <span class="text-bold">código enxuto, lógico e performático.</span>
+          eficientes.
         </p>
       </div>
     </div>
     <div class="row q-gutter-md">
-      <q-card class="q-mt-md q-pa-md col">
-        <p>
-          <span class="text-bold text-subtitle2">🔍 Como funciona?</span>
-          Após escolher um desafio no Dojo, desenvolva uma solução. Ao envia-lá
-          ela será automaticamente validada por noso sistema. Se passar nos
-          testes será então avaliada com base em 8 métricas de eficiência de
-          código. Conheça cada uma delas:
-        </p>
-
-        <div class="row">
-          <div class="col-6 text-left">
-            <p>
-              <q-icon
-                name="mdi-graph-outline"
-                color="black"
-                size="1.8rem"
-              /><span class="text-bold">Complexidade ciclomática</span>: Mede o
-              número de caminhos independentes possíveis no seu código. Quanto
-              menor, mais simples e direto é o fluxo de execução. Menos
-              complexidade = mais controle.
-            </p>
-          </div>
-
-          <div class="col-6 text-left">
-            <p>
-              <q-icon name="mdi-call-split" color="black" size="1.8rem" /><span
-                class="text-bold"
-                >Comandos de desvios</span
-              >: Mede o número de caminhos independentes possíveis no seu
-              código. Quanto menor, mais simples e direto é o fluxo de execução.
-              Menos complexidade = mais controle.
-            </p>
-          </div>
-
-          <div class="col-6 text-left">
-            <p>
-              <q-icon name="mdi-call-split" color="black" size="1.8rem" /><span
-                class="text-bold"
-                >Comandos de desvios</span
-              >: Quantos if, else, switch, while, for, break ou continue existem
-              no seu código? Cada desvio é uma bifurcação no fluxo. Use-os com
-              sabedoria.
-            </p>
-          </div>
-
-          <div class="col-6 text-left">
-            <p>
-              <q-icon name="mdi-call-split" color="black" size="1.8rem" /><span
-                class="text-bold"
-                >Comandos de desvios</span
-              >: Mede o número de caminhos independentes possíveis no seu
-              código. Quanto menor, mais simples e direto é o fluxo de execução.
-              Menos complexidade = mais controle.
-            </p>
-          </div>
-        </div>
-      </q-card>
+      <Tutorial class="col" />
 
       <q-card class="q-mt-md border col-4">
         <q-card-section class="text-center bg-primary text-white q-pa-xs">

@@ -26,8 +26,8 @@ const columns = [
     sortable: false,
   },
   {
-    name: "score",
-    field: (row) => row.score.toFixed(2).replace(".", ","),
+    name: "average",
+    field: (row) => row.average.toFixed(2).replace(".", ","),
     label: t("dojo.score"),
     align: "right",
     sortable: false,

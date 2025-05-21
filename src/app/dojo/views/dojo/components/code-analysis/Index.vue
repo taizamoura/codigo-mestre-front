@@ -6,7 +6,7 @@ import { useAuthState } from "src/states/auth";
 import RankingTable from "./components/RankingTable.vue";
 import MetricsCard from "./components/MetricsCard.vue";
 import GraphView from "./components/GraphView.vue";
-
+import UserMetrics from "./components/UserMetrics.vue";
 const props = defineProps({
   solution: {
     type: Object,
@@ -41,14 +41,14 @@ const usersGrafos = computed(() => {
   <div class="row">
     <div class="col-4">
       <MetricsCard :solution="props.solution" :ranking="ranking" />
-      <q-card class="q-mt-md border">
+
+      <q-card class="q-mt-sm border">
         <q-card-section class="text-center bg-primary text-white q-pa-xs">
           <span class="text-h6">Ranking</span>
         </q-card-section>
         <RankingTable :items="ranking" class="ranking-table-class" />
       </q-card>
-
-      <div class="row justify-start q-mt-md">
+      <div class="col row justify-start q-mt-sm">
         <q-btn
           class="col border q-mb-md"
           color="primary"
@@ -64,29 +64,25 @@ const usersGrafos = computed(() => {
         <q-card-section class="text-center bg-primary text-white q-pa-xs">
           <span class="text-h6">Seu grafo de fluxo de controle</span>
         </q-card-section>
-        <GraphView :graph="props?.solution?.graph" />
+        <GraphView :graph="props?.solution?.graph" class="text-center" />
       </q-card>
 
       <div v-if="!!usersGrafos.length" class="solutions-card">
         <q-card
-          :style="{ height: '55vh', overflowY: 'scroll' }"
+          :style="{ height: '63vh', overflowY: 'scroll' }"
           class="border q-mt-sm"
         >
           <q-card-section class="text-center bg-primary text-white q-pa-xs">
-            <span class="text-h6">Grafos de outras soluções</span>
+            <span class="text-h6">Outras soluções</span>
           </q-card-section>
 
           <q-card
             v-for="user in usersGrafos"
             :key="user?.user?.id"
-            class="border"
+            class="border row card-user"
           >
-            <q-card-section
-              class="bg-orange-8 text-white text-subtitle1 q-pa-xs text-bold text-center"
-            >
-              {{ user?.user?.name }}
-            </q-card-section>
-            <GraphView :graph="user?.graph" />
+            <UserMetrics :solution="user" class="col user-metrics" />
+            <GraphView :graph="user?.graph" class="col text-center" />
           </q-card>
         </q-card>
       </div>
@@ -104,33 +100,21 @@ const usersGrafos = computed(() => {
   border-radius: 8px;
 }
 
-.svg-container svg {
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  display: block;
-}
-
-.graph-wrapper {
-  width: 100%;
-  overflow-x: auto; /* Garante que nada estoure */
-}
-
-.graph-wrapper svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 8px;
-}
-
 .ranking-table-class {
-  max-height: 160px;
+  max-height: 165px;
   /* overflow-y: scroll; */
 }
 
 .solutions-card {
   max-height: 160px !important;
   /* overflow-y: scroll; */
+}
+
+.card-user {
+  margin: 10px !important;
+  padding: 15px !important;
+  padding-left: 10px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
 }
 </style>

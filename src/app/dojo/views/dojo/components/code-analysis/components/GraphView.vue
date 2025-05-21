@@ -47,7 +47,7 @@ watch(
 </script>
 
 <template>
-  <div class="q-pa-md graph-wrapper" ref="graphContainer">
+  <div class="q-px-md graph-wrapper" ref="graphContainer">
     {{ graphContainer }}
   </div>
 </template>

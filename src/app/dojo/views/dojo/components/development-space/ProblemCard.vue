@@ -19,7 +19,9 @@ const props = defineProps({
     <q-separator inset />
 
     <q-card-section>
-      <span>{{ props.problem?.description }}</span>
+      <span style="white-space: pre-line; text-align: left">{{
+        props.problem?.description.replace(/\n\n+/g, "\n")
+      }}</span>
 
       <q-markup-table separator="cell" flat bordered class="q-mt-sm" dense>
         <thead>

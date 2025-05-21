@@ -39,7 +39,7 @@ const average = computed(() => {
     <q-card-section class="text-center bg-primary text-white q-pa-xs">
       <span class="text-h6">Resultado</span>
     </q-card-section>
-    <q-card-section>
+    <q-card-section class="padding">
       <div class="row">
         <div class="text">
           <q-avatar color="orange-8" text-color="white" size="4rem">
@@ -93,3 +93,10 @@ const average = computed(() => {
     </q-card-section>
   </q-card>
 </template>
+
+<style scoped>
+.padding {
+  padding-top: 10px;
+  padding-bottom: 6px;
+}
+</style>

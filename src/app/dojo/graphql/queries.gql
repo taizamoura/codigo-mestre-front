@@ -56,7 +56,14 @@ query GetRankingByProblem($problemId: Int!) {
       id
       name
     }
-    score
+    controlFlowCommands
+    logicalOperators
+    comparisonsOperators
+    variables
+    lines
+    executionTimeSeconds
+    cyclomaticComplexity
+    average
     graph
   }
 }
