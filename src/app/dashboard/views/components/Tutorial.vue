@@ -178,8 +178,8 @@ const messageBemVindo = computed(() => {
               <th style="white-space: pre-line; font-size: 0.9rem">
                 Média = ( Complexidade ciclomática * 7 + Comandos de desvios * 6
                 + Operadores lógicos * 5 + Operadores comparativos * 4 +
-                Variáveis declaradas * 3 + Tempo de execução (segundos) * 2 +
-                Linhas úteis * 1 ) / 28
+                Variáveis declaradas * 3 + Linhas úteis  * 2 +
+                Tempo de execução (segundos) * 1 ) / 28
               </th>
             </tr>
           </thead>
