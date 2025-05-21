@@ -29,7 +29,7 @@ async function onSubmit() {
             <q-input
               v-model="model.email"
               :label="$t('login.user')"
-              type="email"
+              type="text"
               dense
               outlined
             >
